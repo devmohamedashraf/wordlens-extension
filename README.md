@@ -1,4 +1,14 @@
-# wordlens
+<h3>
+  <img align="left" src="assets/icon.svg" alt="" width="104">
+  wordlens<br>
+  <sub>Translate words, phrases and passages as you read, in 134 languages.</sub>
+</h3>
+<p>
+  <a href="https://ko-fi.com/devmohamedashraf"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.ko-fi.com/cdn/brandasset/v2/support_me_on_kofi_beige.png"><img align="right" alt="Support me on Ko-fi" src="https://storage.ko-fi.com/cdn/brandasset/v2/support_me_on_kofi_dark.png" height="44"></picture></a>
+  <a href="../../releases/latest">Download</a> · <a href="#features">Features</a> · <a href="CONTRIBUTING.md">Contributing</a>
+</p>
+
+<br clear="both">
 
 A browser extension for reading real pages in the language you're learning. Select a word, a phrase or a whole paragraph and see it in your own language right where you're reading. Save what you want to keep, and it's waiting in your Library.
 
