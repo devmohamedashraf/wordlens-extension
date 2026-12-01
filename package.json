@@ -1,7 +1,7 @@
 {
   "name": "wordlens",
   "displayName": "wordlens",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "Translate words, phrases and whole passages as you read, in 134 languages, and save them to your own library.",
