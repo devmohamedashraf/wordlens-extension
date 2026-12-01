@@ -1,18 +1,26 @@
-<h3>
-  <img align="left" src="assets/icon.svg" alt="" width="104">
-  wordlens<br>
-  <sub>Translate words, phrases and passages as you read, in 134 languages.</sub>
-</h3>
-<p>
-  <a href="https://ko-fi.com/devmohamedashraf"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.ko-fi.com/cdn/brandasset/v2/support_me_on_kofi_beige.png"><img align="right" alt="Support me on Ko-fi" src="https://storage.ko-fi.com/cdn/brandasset/v2/support_me_on_kofi_dark.png" height="44"></picture></a>
-  <a href="../../releases/latest">Download</a> · <a href="#features">Features</a> · <a href="CONTRIBUTING.md">Contributing</a>
-</p>
-
-<br clear="both">
+<div align="center">
+  <img src="assets/icon.svg" alt="" width="112">
+  <h1>wordlens</h1>
+  <p>
+    Translate words, phrases and passages as you read, in 134 languages.<br>
+    Free, open source, no account.
+  </p>
+  <p>
+    <a href="../../releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/devmohamedashraf/wordlens-extension?style=flat-square&color=4a4fc4&label=release"></a>
+    <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/devmohamedashraf/wordlens-extension?style=flat-square&color=4a4fc4"></a>
+    <img alt="134 languages" src="https://img.shields.io/badge/languages-134-4a4fc4?style=flat-square">
+    <img alt="Chrome, Edge and Brave" src="https://img.shields.io/badge/Chrome%20%C2%B7%20Edge%20%C2%B7%20Brave-supported-4a4fc4?style=flat-square">
+  </p>
+  <p>
+    <a href="../../releases/latest"><strong>Download</strong></a> &nbsp;·&nbsp;
+    <a href="#features"><strong>Features</strong></a> &nbsp;·&nbsp;
+    <a href="CONTRIBUTING.md"><strong>Contributing</strong></a>
+  </p>
+  <a href="https://ko-fi.com/devmohamedashraf"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.ko-fi.com/cdn/brandasset/v2/support_me_on_kofi_beige.png"><img alt="Support me on Ko-fi" src="https://storage.ko-fi.com/cdn/brandasset/v2/support_me_on_kofi_dark.png" height="44"></picture></a>
+</div>
+<br>
 
 A browser extension for reading real pages in the language you're learning. Select a word, a phrase or a whole paragraph and see it in your own language right where you're reading. Save what you want to keep, and it's waiting in your Library.
-
-Free, open source, no account.
 
 ![wordlens: read in any language, keep every word](docs/social-preview.png)
 
