@@ -1,0 +1,38 @@
+@import "tailwindcss";
+@import "./accent.css";
+@import "./components/picker.css";
+
+/* `dark:` follows the extension's own theme setting (src/lib/theme.ts), not
+   the OS directly: on pages it is set on the shadow host, in the popup on
+   <html>. */
+@custom-variant dark (&:where(:host([data-theme="dark"]) *, [data-theme="dark"], [data-theme="dark"] *));
+
+/* Scrolling text (ScrollPane): no system scrollbar. The text fades at an
+   edge with more past it, and a thin accent line shows the position. */
+.wl-scroll { scrollbar-width: none; overscroll-behavior: contain; }
+.wl-scroll::-webkit-scrollbar { display: none; }
+.wl-scrollpane { position: relative; }
+.wl-scrollpane[data-overflow] { padding-inline-end: 10px; }
+.wl-scroll-fade {
+  --wl-ft: 0px; --wl-fb: 0px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--wl-ft), #000 calc(100% - var(--wl-fb)), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 var(--wl-ft), #000 calc(100% - var(--wl-fb)), transparent 100%);
+}
+.wl-track {
+  position: absolute; top: 4px; bottom: 4px; inset-inline-end: 0; width: 3px; border-radius: 99px;
+  background: color-mix(in oklab, currentColor 10%, transparent); opacity: 0; transition: opacity 0.2s;
+  pointer-events: none;
+}
+.wl-scrollpane[data-overflow] .wl-track { opacity: 1; }
+.wl-track i { position: absolute; top: 0; left: 0; right: 0; border-radius: 99px; background: var(--wl-accent); opacity: 0.55; transition: opacity 0.15s; }
+.wl-scrollpane:hover .wl-track i { opacity: 0.9; }
+@media (prefers-reduced-motion: reduce) { .wl-track, .wl-track i { transition: none; } }
+
+
+/* Popovers on the page: a short fade and lift in. */
+@keyframes wl-pop-in {
+  from { opacity: 0; transform: translateY(4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.wl-pop { animation: wl-pop-in 140ms cubic-bezier(0.2, 0.9, 0.3, 1); transform-origin: top center; }
+@media (prefers-reduced-motion: reduce) { .wl-pop { animation: none; } }

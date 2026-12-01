@@ -1,0 +1,37 @@
+{
+  "name": "wordlens",
+  "displayName": "wordlens",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Translate words, phrases and whole passages as you read, in 134 languages, and save them to your own library.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test src/**/*.test.mjs",
+    "package": "bash scripts/package.sh"
+  },
+  "dependencies": {
+    "lucide-react": "^1.7.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "@crxjs/vite-plugin": "^2.0.0-beta.30",
+    "@tailwindcss/vite": "^4.2.2",
+    "@types/chrome": "^0.1.38",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^4.5.2",
+    "tailwindcss": "^4.2.2",
+    "typescript": "^5.7.0",
+    "vite": "^6.3.0"
+  },
+  "license": "MIT",
+  "author": "Mohamed Ashraf",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/devmohamedashraf/wordlens-extension.git"
+  }
+}

@@ -1,0 +1,96 @@
+/* Shared select picker (src/components/picker.tsx). Plain CSS on purpose:
+   it is pulled into the Tailwind bundle (cards, popup) and into the
+   dashboard's own stylesheet, so all three surfaces render it identically.
+   Colours follow the surface's data-theme (on <html>, or the shadow host). */
+
+.wlp {
+  --wlp-surface: #ffffff; --wlp-ink: #14161a; --wlp-subtle: #5d6270; --wlp-faint: #8b8f98;
+  --wlp-soft: #f5f6f8; --wlp-hover: #f1f2f5; --wlp-sel: var(--wl-accent-soft); --wlp-sel-ink: var(--wl-accent-ink);
+  --wlp-accent: var(--wl-accent); --wlp-on-accent: var(--wl-on-accent); --wlp-pill: var(--wl-accent-pill); --wlp-pill-hover: var(--wl-accent-pill-hover);
+  --wlp-pill-ink: var(--wl-accent-pill-ink); --wlp-line: rgba(20, 22, 26, 0.08); --wlp-field-hover: #f5f6f8;
+  --wlp-danger: #f8e2dd; --wlp-danger-ink: #8a2a1b;
+  --wlp-shadow: 0 0 0 1px rgba(20, 22, 26, 0.08), 0 18px 40px -12px rgba(20, 22, 26, 0.32);
+  position: relative; display: inline-flex; font-family: inherit;
+}
+[data-theme="dark"] .wlp {
+  --wlp-surface: #1d1e22; --wlp-ink: #ececee; --wlp-subtle: #a3a5ac; --wlp-faint: #7c7f87;
+  --wlp-soft: #26282d; --wlp-hover: #26282d; --wlp-sel: var(--wl-accent-soft); --wlp-sel-ink: var(--wl-accent-ink);
+  --wlp-accent: var(--wl-accent); --wlp-on-accent: var(--wl-on-accent); --wlp-pill: var(--wl-accent-pill); --wlp-pill-hover: var(--wl-accent-pill-hover);
+  --wlp-pill-ink: var(--wl-accent-pill-ink); --wlp-line: rgba(255, 255, 255, 0.1); --wlp-field-hover: #26282d;
+  --wlp-danger: #4a2a26; --wlp-danger-ink: #ffc4b8;
+  --wlp-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 18px 40px -12px rgba(0, 0, 0, 0.6);
+}
+:host([data-theme="dark"]) .wlp {
+  --wlp-surface: #1d1e22; --wlp-ink: #ececee; --wlp-subtle: #a3a5ac; --wlp-faint: #7c7f87;
+  --wlp-soft: #26282d; --wlp-hover: #26282d; --wlp-sel: var(--wl-accent-soft); --wlp-sel-ink: var(--wl-accent-ink);
+  --wlp-accent: var(--wl-accent); --wlp-on-accent: var(--wl-on-accent); --wlp-pill: var(--wl-accent-pill); --wlp-pill-hover: var(--wl-accent-pill-hover);
+  --wlp-pill-ink: var(--wl-accent-pill-ink); --wlp-line: rgba(255, 255, 255, 0.1); --wlp-field-hover: #26282d;
+  --wlp-danger: #4a2a26; --wlp-danger-ink: #ffc4b8;
+  --wlp-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 18px 40px -12px rgba(0, 0, 0, 0.6);
+}
+
+/* Triggers */
+.wlp-trigger {
+  display: inline-flex; align-items: center; gap: 4px; border: 0; margin: 0; font: inherit; cursor: pointer;
+  white-space: nowrap; transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.wlp-trigger:focus-visible { outline: 2px solid var(--wlp-accent); outline-offset: 2px; }
+.wlp-trigger:disabled { opacity: 0.5; cursor: default; }
+.wlp-trigger svg { flex-shrink: 0; }
+
+.wlp-pill { height: 28px; padding: 0 8px 0 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: var(--wlp-pill); color: var(--wlp-pill-ink); }
+.wlp-pill.wlp-lg { height: 32px; padding: 0 10px 0 13px; font-size: 13px; }
+.wlp-pill:hover { background: var(--wlp-pill-hover); }
+.wlp-pill[aria-expanded="true"] { background: var(--wlp-accent); color: var(--wlp-on-accent); }
+.wlp-pill.wlp-danger { background: var(--wlp-danger); color: var(--wlp-danger-ink); }
+
+.wlp-field {
+  gap: 6px; height: 34px; padding: 0 10px 0 12px; border-radius: 10px; font-size: 13px; font-weight: 500;
+  background: var(--wlp-surface); color: var(--wlp-ink); box-shadow: 0 0 0 1px var(--wlp-line);
+}
+.wlp-field:hover { background: var(--wlp-field-hover); }
+.wlp-field[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--wlp-accent); }
+.wlp-field .wlp-chev { color: var(--wlp-faint); }
+.wlp-field[aria-expanded="true"] .wlp-chev { color: var(--wlp-accent); }
+.wlp-field .wlp-tcount { color: var(--wlp-subtle); font-variant-numeric: tabular-nums; }
+
+/* Menu */
+.wlp-menu {
+  position: absolute; top: 100%; z-index: 40; margin-top: 6px; display: flex; flex-direction: column; gap: 2px;
+  box-sizing: border-box; padding: 6px; border-radius: 16px; background: var(--wlp-surface); color: var(--wlp-ink);
+  box-shadow: var(--wlp-shadow); animation: wlp-in 120ms cubic-bezier(0.2, 0.9, 0.3, 1); text-align: left;
+}
+.wlp-menu:focus { outline: none; }
+.wlp-left { left: 0; } .wlp-right { right: 0; }
+@keyframes wlp-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .wlp-menu { animation: none; } }
+
+.wlp-search {
+  display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; margin: 0 0 2px; border-radius: 10px;
+  background: var(--wlp-soft); color: var(--wlp-subtle);
+}
+.wlp-search:focus-within { box-shadow: 0 0 0 2px color-mix(in srgb, var(--wlp-accent) 45%, transparent); }
+.wlp-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; padding: 0; font: inherit; font-size: 13px; color: var(--wlp-ink); }
+.wlp-search input::placeholder { color: var(--wlp-subtle); }
+
+.wlp-list { max-height: 264px; overflow-y: auto; scrollbar-width: thin; }
+.wlp-sec { margin: 6px 10px 2px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--wlp-subtle); }
+.wlp-sep { height: 1px; margin: 4px 10px; background: var(--wlp-line); }
+.wlp-empty { margin: 0; padding: 8px 10px; font-size: 13px; color: var(--wlp-subtle); }
+
+.wlp-opt {
+  display: flex; align-items: center; gap: 8px; width: 100%; height: 36px; padding: 0 10px; margin: 0; border: 0;
+  border-radius: 10px; background: none; font: inherit; font-size: 13px; text-align: left; cursor: pointer; color: var(--wlp-ink);
+}
+.wlp-opt.wlp-active { background: var(--wlp-hover); }
+/* A small gap between items, no lines. */
+.wlp-opt + .wlp-opt { margin-top: 4px; }
+.wlp-opt[aria-selected="true"] { background: var(--wlp-sel); }
+.wlp-name { font-weight: 500; white-space: nowrap; }
+.wlp-opt[aria-selected="true"] .wlp-name { font-weight: 600; color: var(--wlp-sel-ink); }
+.wlp-name b { font-weight: 700; }
+.wlp-native { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--wlp-subtle); }
+.wlp-end { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.wlp-count { font-size: 12px; color: var(--wlp-faint); font-variant-numeric: tabular-nums; }
+.wlp-check { width: 15px; color: var(--wlp-accent); }
+.wlp-enter { font-size: 11px; color: var(--wlp-subtle); }

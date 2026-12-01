@@ -1,0 +1,58 @@
+/* Accent tokens, derived from two numbers set by src/lib/accent.ts:
+   --wl-h (hue) and --wl-c (chroma). Shared by the Tailwind bundle (cards,
+   toolbar, popup) and the dashboard. Defaults are wordlens violet. */
+
+:root {
+  --wl-h: 277; --wl-c: 0.17;
+  --wl-accent: oklch(0.5 var(--wl-c) var(--wl-h));
+  --wl-accent-hover: oklch(0.45 var(--wl-c) var(--wl-h));
+  --wl-accent-ink: oklch(0.44 var(--wl-c) var(--wl-h));
+  --wl-accent-deep: oklch(0.3 calc(var(--wl-c) * 0.7) var(--wl-h));
+  --wl-accent-soft: oklch(0.97 calc(var(--wl-c) * 0.12) var(--wl-h));
+  --wl-accent-pill: oklch(0.93 calc(var(--wl-c) * 0.27) var(--wl-h));
+  --wl-accent-pill-hover: oklch(0.9 calc(var(--wl-c) * 0.34) var(--wl-h));
+  --wl-accent-pill-ink: oklch(0.44 var(--wl-c) var(--wl-h));
+  --wl-accent-skel: oklch(0.91 calc(var(--wl-c) * 0.25) var(--wl-h));
+  --wl-marker: oklch(0.78 calc(var(--wl-c) * 0.75) var(--wl-h) / 0.42);
+  --wl-on-accent: #ffffff;
+}
+:host {
+  --wl-h: 277; --wl-c: 0.17;
+  --wl-accent: oklch(0.5 var(--wl-c) var(--wl-h));
+  --wl-accent-hover: oklch(0.45 var(--wl-c) var(--wl-h));
+  --wl-accent-ink: oklch(0.44 var(--wl-c) var(--wl-h));
+  --wl-accent-deep: oklch(0.3 calc(var(--wl-c) * 0.7) var(--wl-h));
+  --wl-accent-soft: oklch(0.97 calc(var(--wl-c) * 0.12) var(--wl-h));
+  --wl-accent-pill: oklch(0.93 calc(var(--wl-c) * 0.27) var(--wl-h));
+  --wl-accent-pill-hover: oklch(0.9 calc(var(--wl-c) * 0.34) var(--wl-h));
+  --wl-accent-pill-ink: oklch(0.44 var(--wl-c) var(--wl-h));
+  --wl-accent-skel: oklch(0.91 calc(var(--wl-c) * 0.25) var(--wl-h));
+  --wl-marker: oklch(0.78 calc(var(--wl-c) * 0.75) var(--wl-h) / 0.42);
+  --wl-on-accent: #ffffff;
+}
+:root[data-theme="dark"] {
+  --wl-accent: oklch(0.68 calc(var(--wl-c) * 0.85) var(--wl-h));
+  --wl-accent-hover: oklch(0.73 calc(var(--wl-c) * 0.8) var(--wl-h));
+  --wl-accent-ink: oklch(0.85 calc(var(--wl-c) * 0.5) var(--wl-h));
+  --wl-accent-deep: oklch(0.92 calc(var(--wl-c) * 0.25) var(--wl-h));
+  --wl-accent-soft: oklch(0.28 calc(var(--wl-c) * 0.32) var(--wl-h));
+  --wl-accent-pill: oklch(0.35 calc(var(--wl-c) * 0.55) var(--wl-h));
+  --wl-accent-pill-hover: oklch(0.4 calc(var(--wl-c) * 0.6) var(--wl-h));
+  --wl-accent-pill-ink: oklch(0.88 calc(var(--wl-c) * 0.4) var(--wl-h));
+  --wl-accent-skel: oklch(0.35 calc(var(--wl-c) * 0.55) var(--wl-h));
+  --wl-marker: oklch(0.62 calc(var(--wl-c) * 0.85) var(--wl-h) / 0.42);
+  --wl-on-accent: #0e0f11;
+}
+:host([data-theme="dark"]) {
+  --wl-accent: oklch(0.68 calc(var(--wl-c) * 0.85) var(--wl-h));
+  --wl-accent-hover: oklch(0.73 calc(var(--wl-c) * 0.8) var(--wl-h));
+  --wl-accent-ink: oklch(0.85 calc(var(--wl-c) * 0.5) var(--wl-h));
+  --wl-accent-deep: oklch(0.92 calc(var(--wl-c) * 0.25) var(--wl-h));
+  --wl-accent-soft: oklch(0.28 calc(var(--wl-c) * 0.32) var(--wl-h));
+  --wl-accent-pill: oklch(0.35 calc(var(--wl-c) * 0.55) var(--wl-h));
+  --wl-accent-pill-hover: oklch(0.4 calc(var(--wl-c) * 0.6) var(--wl-h));
+  --wl-accent-pill-ink: oklch(0.88 calc(var(--wl-c) * 0.4) var(--wl-h));
+  --wl-accent-skel: oklch(0.35 calc(var(--wl-c) * 0.55) var(--wl-h));
+  --wl-marker: oklch(0.62 calc(var(--wl-c) * 0.85) var(--wl-h) / 0.42);
+  --wl-on-accent: #0e0f11;
+}

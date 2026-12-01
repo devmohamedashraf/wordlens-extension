@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "wordlens",
+  "version": "1.0.0",
+  "description": "Translate words, phrases and whole passages as you read, in 134 languages, and save them to your own library.",
+  "permissions": ["activeTab", "storage", "offscreen"],
+  "host_permissions": [
+    "https://api.dictionaryapi.dev/*",
+    "https://api.datamuse.com/*",
+    "https://translate.googleapis.com/*",
+    "https://api.mymemory.translated.net/*"
+  ],
+  "background": {
+    "service_worker": "src/background/index.ts",
+    "type": "module"
+  },
+  "options_page": "dashboard.html",
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/icon-16.png",
+      "32": "assets/icon-32.png",
+      "48": "assets/icon-48.png",
+      "128": "assets/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icon-16.png",
+    "32": "assets/icon-32.png",
+    "48": "assets/icon-48.png",
+    "128": "assets/icon-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/index.tsx"]
+    }
+  ]
+}
