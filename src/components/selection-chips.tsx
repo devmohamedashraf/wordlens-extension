@@ -59,7 +59,7 @@ export function PeekPill({ text, onTranslate }: { text: string; onTranslate: () 
       aria-label={state.translation ? `Translation: ${state.translation}. Open the full card` : "Open translation card"}
       onMouseDown={keepSelection}
       onClick={onTranslate}
-      className={`flex h-9 max-w-[280px] items-center gap-2 rounded-full pr-1.5 pl-3 font-[Inter,system-ui,sans-serif] ${SURFACE} ${FOCUS}`}>
+      className={`flex h-9 max-w-[280px] items-center gap-2 rounded-full pr-1.5 pl-3 font-ui ${SURFACE} ${FOCUS}`}>
       {state.status === "loading" ? (
         <Loader2 size={15} className="animate-spin text-[#5d6270] dark:text-[#a3a5ac]" aria-hidden="true" />
       ) : state.status === "error" ? (

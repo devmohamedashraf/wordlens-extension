@@ -12,6 +12,7 @@ import { watchAccent } from "../lib/accent"
 import { getUiTheme, setUiTheme, watchUiTheme, type UiTheme } from "../lib/theme"
 
 import "../style.css"
+import "../fonts.css"
 
 // "This site first": the page you're on and its switch, then the two
 // settings people change most, then the last few saved words.
@@ -144,7 +145,7 @@ function Popup() {
     <div
       // Room for the language menu to open inside the popup window.
       style={{ minHeight: menuOpen ? 520 : undefined }}
-      className="w-[340px] bg-white font-[Inter,system-ui,sans-serif] text-[#14161a] antialiased dark:bg-[#17181b] dark:text-[#ececee]">
+      className="w-[340px] bg-white font-ui text-[#14161a] antialiased dark:bg-[#17181b] dark:text-[#ececee]">
       <div className="flex flex-col gap-1 p-1.5">
         <header className="flex items-center gap-0.5 py-1.5 pr-1 pl-2.5">
           <span className="text-[15px] font-bold tracking-tight">

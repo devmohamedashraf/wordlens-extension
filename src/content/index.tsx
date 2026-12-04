@@ -10,6 +10,7 @@ import { getTooltipTop } from "./placement"
 import { selectionKind } from "./selection"
 import { getShadowHost, getShadowRoot } from "./shadow"
 import { extensionAlive } from "./alive"
+import { uiScale, watchPageZoom } from "./page-zoom"
 
 interface SelectionInfo {
   word: string
@@ -50,7 +51,8 @@ function showIcon(selection: SelectionInfo, style: Exclude<SelectionStyle, "dire
   const mount = document.createElement("div")
   mount.id = "wordlens-mount"
   mount.style.position = "absolute"
-  mount.style.left = `${Math.max(window.scrollX + 8, Math.min(selection.iconX, viewportRight - PILL_WIDTH - 12))}px`
+  const pillWidth = PILL_WIDTH * uiScale()
+  mount.style.left = `${Math.max(window.scrollX + 8, Math.min(selection.iconX, viewportRight - pillWidth - 12))}px`
   mount.style.top = `${selection.iconY}px`
   mount.style.pointerEvents = "auto"
   shadowRoot.appendChild(mount)
@@ -84,7 +86,7 @@ function renderTooltip(selection: SelectionInfo) {
   clearOverlay()
 
   const viewportWidth = document.documentElement.clientWidth
-  const half = Math.min(CARD_WIDTH, Math.max(0, viewportWidth - 24)) / 2
+  const half = Math.min(CARD_WIDTH * uiScale(), Math.max(0, viewportWidth - 24)) / 2
   const minX = window.scrollX + half + 12
   const maxX = window.scrollX + viewportWidth - half - 12
   const clampedX = Math.min(Math.max(selection.tipX, minX), maxX)
@@ -196,7 +198,9 @@ function start(): () => void {
   document.addEventListener("keydown", onKeyDown)
 
   const stopHighlight = initHighlight()
+  const stopPageZoom = watchPageZoom()
   return () => {
+    stopPageZoom()
     if (selectionTimer) clearTimeout(selectionTimer)
     document.removeEventListener("mouseup", onMouseUp)
     document.removeEventListener("mousedown", onMouseDown)

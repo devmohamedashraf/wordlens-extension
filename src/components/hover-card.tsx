@@ -61,7 +61,7 @@ export function HoverCard({ entries, onClose, onRemove }: HoverCardProps) {
       onKeyDown={(e) => {
         if (e.key === "Escape") onClose()
       }}
-      className="wl-pop flex w-[320px] max-w-[calc(100vw-24px)] flex-col gap-1 rounded-[18px] bg-white p-1.5 font-[Inter,system-ui,sans-serif] text-[#14161a] shadow-[0_0_0_1px_rgba(20,22,26,0.07),0_16px_36px_-16px_rgba(20,22,26,0.25)] dark:bg-[#17181b] dark:text-[#ececee] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_16px_36px_-16px_rgba(0,0,0,0.6)]">
+      className="wl-pop flex w-[320px] max-w-[calc(100vw-24px)] flex-col gap-1 rounded-[18px] bg-white p-1.5 font-ui text-[#14161a] shadow-[0_0_0_1px_rgba(20,22,26,0.07),0_16px_36px_-16px_rgba(20,22,26,0.25)] dark:bg-[#17181b] dark:text-[#ececee] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_16px_36px_-16px_rgba(0,0,0,0.6)]">
       {/* Original */}
       <div className="rounded-xl bg-[#f5f6f8] pt-2 pr-2 pb-3.5 pl-3.5 dark:bg-[#222327]">
         <div className="flex h-[30px] items-center gap-0.5">

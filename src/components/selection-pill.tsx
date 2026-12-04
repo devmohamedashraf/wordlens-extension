@@ -129,7 +129,7 @@ export function SelectionPill({ text, sentence, kind, onTranslate, onClose }: Pr
   return (
     <div
       ref={rootRef}
-      className="relative font-[Inter,system-ui,sans-serif]"
+      className="relative font-ui"
       onMouseDown={(e) => {
         e.stopPropagation()
         e.preventDefault() // keep the page selection
