@@ -3,6 +3,8 @@ import { createRoot } from "react-dom/client"
 import { BrandChip, PeekPill } from "../components/selection-chips"
 import { SelectionPill } from "../components/selection-pill"
 import { TranslateCard } from "../components/translate-card"
+import { getTargetLang } from "../lib/api"
+import { isInTargetLanguage } from "../lib/languages"
 import { getSelectionStyle, type SelectionStyle } from "../lib/prefs"
 import { isSiteAllowed } from "../lib/sites"
 import { initHighlight } from "./highlight"
@@ -178,8 +180,13 @@ function start(): () => void {
         topY: rect.top + window.scrollY
       }
       if (!extensionAlive()) return retire()
-      getSelectionStyle()
-        .then((style) => (style === "direct" ? renderTooltip(info) : showIcon(info, style)))
+      Promise.all([getSelectionStyle(), getTargetLang()])
+        .then(([style, targetLang]) => {
+          // Already in the language it would be translated into: no toolbar.
+          if (isInTargetLanguage(text, targetLang)) return
+          if (style === "direct") renderTooltip(info)
+          else showIcon(info, style)
+        })
         .catch(() => {})
     }, 10)
   }
